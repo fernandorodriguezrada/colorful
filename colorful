@@ -174,8 +174,19 @@ def system_context():
         f"{platform.system()} {platform.node()}"
     )
 
-def generate_text(messages, model, api_key):
+class APIError(Exception):
+    def __init__(self, status, message):
+        self.status = status
+        self.message = message
+        super().__init__(message)
+
+def generate_text(messages, model, api_key, web=False):
     payload = {"model": model, "messages": messages}
+    if web:
+        payload["tools"] = [{
+            "type": "openrouter:web_search",
+            "parameters": {"max_results": 3},
+        }]
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
@@ -183,12 +194,25 @@ def generate_text(messages, model, api_key):
     resp = requests.post(CHAT_URL, headers=headers, json=payload, timeout=120)
     if resp.status_code != 200:
         err = resp.json().get("error", {}).get("message", resp.text)
-        print(f"\r  {R}error{R}  {D}({resp.status_code}){R} {err}")
-        sys.exit(1)
+        raise APIError(resp.status_code, err)
     data = resp.json()
     reply = data["choices"][0]["message"]["content"]
     usage = data.get("usage")
     return reply, usage
+
+
+def print_api_error(e, web=False):
+    hint = ""
+    if e.status == 401:
+        hint = f"\n  {K}check your OPENROUTER_API_KEY in .env{R}"
+    elif web and e.status in (400, 422, 403, 404):
+        hint = (
+            f"\n  {K}web search hint{R}  this model may not support "
+            f"server-side web tools."
+            f"\n  {D}try{R} /web {D}(toggle off){R}  {D}or switch model:{R} /model <slug>"
+        )
+    clear_line()
+    print(f"  {R}error{R}  {D}({e.status}){R} {e.message}{hint}")
 
 
 def save_chat(messages, model):
@@ -218,6 +242,7 @@ def list_chats():
 
 def chat_loop(model, api_key, initial_prompt=None, resume_path=None):
     messages = [{"role": "system", "content": system_context()}]
+    web = False
     info = next((t for t in TEXT_MODELS if t[0] == model), None)
     model_name = info[1] if info else model
     short_name = info[4] if info else model
@@ -246,7 +271,11 @@ def chat_loop(model, api_key, initial_prompt=None, resume_path=None):
         messages.append({"role": "user", "content": initial_prompt})
         print(f"  {C}{USERNAME}{R} > {initial_prompt}")
         print(f"  {D}generating{R}... ", end="", flush=True)
-        reply, usage = generate_text(messages, model, api_key)
+        try:
+            reply, usage = generate_text(messages, model, api_key, web=web)
+        except APIError as e:
+            print_api_error(e, web=web)
+            sys.exit(1)
         messages.append({"role": "assistant", "content": reply})
         token_info = ""
         if usage:
@@ -296,6 +325,14 @@ def chat_loop(model, api_key, initial_prompt=None, resume_path=None):
             print(f"  {D}starting fresh chat{R}")
             return chat_loop(model, api_key)
 
+        if prompt == "/web":
+            web = not web
+            state = f"{T}on{R}" if web else f"{D}off{R}"
+            print(f"  {D}web search{R} {state}")
+            if web:
+                print(f"  {D}the model decides when to search{R}  {D}(server-side){R}")
+            continue
+
         if prompt.startswith("/model"):
             slug = prompt.split("/model", 1)[-1].strip()
             if slug:
@@ -325,7 +362,12 @@ def chat_loop(model, api_key, initial_prompt=None, resume_path=None):
 
         messages.append({"role": "user", "content": prompt})
         print(f"  {D}generating{R}... ", end="", flush=True)
-        reply, usage = generate_text(messages, model, api_key)
+        try:
+            reply, usage = generate_text(messages, model, api_key, web=web)
+        except APIError as e:
+            print_api_error(e, web=web)
+            messages.pop()
+            continue
         messages.append({"role": "assistant", "content": reply})
         token_info = ""
         if usage:
@@ -535,6 +577,7 @@ def print_help():
     {D}/load <n>{R}                          {D}resume a chat by number{R}
     {D}/new{R}                               {D}start fresh{R}
     {D}/model <slug>{R}                      {D}switch model mid-chat{R}
+    {D}/web{R}                               {D}toggle server-side web search{R}
     {D}/trim{R}                              {D}keep only last 5 exchanges{R}
     {D}/tokens{R}                             {D}show estimated token count{R}
     {D}/exit{R}                              {D}leave the chat{R}
