@@ -3,6 +3,7 @@ import argparse
 import base64
 import io
 import json
+import locale
 import os
 import subprocess
 import sys
@@ -11,6 +12,11 @@ from datetime import datetime
 from pathlib import Path
 
 import re
+
+try:
+    locale.setlocale(locale.LC_ALL, "")
+except Exception:
+    pass
 
 try:
     import readline
@@ -169,7 +175,7 @@ def ansi_wrap(text):
 
 def safe_input(prompt=""):
     try:
-        result = input(f"{BAR}{ansi_wrap(prompt)}")
+        result = input(ansi_wrap(f"{BAR}{prompt}"))
         sys.stdout.write(BLOCK)
         sys.stdout.flush()
         return result
@@ -304,7 +310,7 @@ def chat_loop(model, api_key, initial_prompt=None, resume_path=None):
 
     while True:
         try:
-            prompt = input(f"{BAR}{ansi_wrap(f'  {C}{USERNAME}{R} > ')}").strip()
+            prompt = input(ansi_wrap(f"{BAR}  {C}{USERNAME}{R} > ")).strip()
             sys.stdout.write(BLOCK)
             sys.stdout.flush()
         except (EOFError, KeyboardInterrupt):
@@ -323,7 +329,7 @@ def chat_loop(model, api_key, initial_prompt=None, resume_path=None):
             for i, (path, ts, preview, m) in enumerate(chats[:10], 1):
                 print(f"    {i}. {D}{ts[:16]}{R}  {m:<20}  {preview}...")
             print()
-            choice = input(f"{BAR}{ansi_wrap(f'  {D}load{R} {D}#{R} {D}or enter to skip{R} {D}›{R} ')}").strip()
+            choice = input(ansi_wrap(f"{BAR}  {D}load{R} {D}#{R} {D}or enter to skip{R} {D}›{R} ")).strip()
             sys.stdout.write(BLOCK)
             sys.stdout.flush()
             if choice and choice.isdigit():
