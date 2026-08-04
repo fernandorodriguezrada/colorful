@@ -325,13 +325,20 @@ def chat_loop(model, api_key, initial_prompt=None, resume_path=None):
             print(f"  {D}starting fresh chat{R}")
             return chat_loop(model, api_key)
 
-        if prompt == "/web":
-            web = not web
-            state = f"{T}on{R}" if web else f"{D}off{R}"
-            print(f"  {D}web search{R} {state}")
-            if web:
-                print(f"  {D}the model decides when to search{R}  {D}(server-side){R}")
-            continue
+        if prompt.startswith("/web"):
+            rest = prompt[len("/web"):].strip()
+            if rest:
+                if not web:
+                    web = True
+                    print(f"  {D}web search{R} {T}on{R}")
+                prompt = rest
+            else:
+                web = not web
+                state = f"{T}on{R}" if web else f"{D}off{R}"
+                print(f"  {D}web search{R} {state}")
+                if web:
+                    print(f"  {D}the model decides when to search{R}  {D}(server-side){R}")
+                continue
 
         if prompt.startswith("/model"):
             slug = prompt.split("/model", 1)[-1].strip()
