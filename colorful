@@ -10,10 +10,16 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
+import re
+
 try:
     import readline
+    _readline = True
 except ImportError:
-    pass
+    readline = None
+    _readline = False
+
+ANSI_RE = re.compile(r"(\x1b\[[0-9;?]*[ -/]*[@-~])")
 
 try:
     import requests
@@ -156,9 +162,14 @@ def clear_line():
     sys.stdout.write('\r' + ' ' * 80 + '\r')
     sys.stdout.flush()
 
+def ansi_wrap(text):
+    if not _readline:
+        return text
+    return ANSI_RE.sub(lambda m: "\x01" + m.group(1) + "\x02", text)
+
 def safe_input(prompt=""):
     try:
-        result = input(f"{BAR}{prompt}")
+        result = input(f"{BAR}{ansi_wrap(prompt)}")
         sys.stdout.write(BLOCK)
         sys.stdout.flush()
         return result
@@ -293,7 +304,7 @@ def chat_loop(model, api_key, initial_prompt=None, resume_path=None):
 
     while True:
         try:
-            prompt = input(f"{BAR}  {C}{USERNAME}{R} > ").strip()
+            prompt = input(f"{BAR}{ansi_wrap(f'  {C}{USERNAME}{R} > ')}").strip()
             sys.stdout.write(BLOCK)
             sys.stdout.flush()
         except (EOFError, KeyboardInterrupt):
@@ -312,7 +323,7 @@ def chat_loop(model, api_key, initial_prompt=None, resume_path=None):
             for i, (path, ts, preview, m) in enumerate(chats[:10], 1):
                 print(f"    {i}. {D}{ts[:16]}{R}  {m:<20}  {preview}...")
             print()
-            choice = input(f"{BAR}  {D}load{R} {D}#{R} {D}or enter to skip{R} {D}›{R} ").strip()
+            choice = input(f"{BAR}{ansi_wrap(f'  {D}load{R} {D}#{R} {D}or enter to skip{R} {D}›{R} ')}").strip()
             sys.stdout.write(BLOCK)
             sys.stdout.flush()
             if choice and choice.isdigit():
