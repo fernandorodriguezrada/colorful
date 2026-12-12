@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner-hero.png" alt="colorful — OpenRouter CLI" width="100%">
+  <img src="docs/assets/banner-wide.png" alt="colorful — OpenRouter CLI" width="100%">
 </p>
 
 <p align="center">
@@ -14,18 +14,15 @@
 
 ## Preview
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/assets/screenshot-help.png" alt="colorful CLI help output in Kitty">
-      <p align="center"><sub><code>colorful -h</code></sub></p>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/assets/screenshot-models.png" alt="colorful CLI model presets in Kitty">
-      <p align="center"><sub><code>colorful --list-models</code></sub></p>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/assets/screenshot-help-wide.png" alt="colorful CLI help output in Kitty" width="100%">
+  <sub><code>colorful -h</code></sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshot-models-wide.png" alt="colorful CLI model presets in Kitty" width="100%">
+  <sub><code>colorful --list-models</code></sub>
+</p>
 
 ## What it does
 
