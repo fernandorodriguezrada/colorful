@@ -1,9 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="colorful — OpenRouter CLI" width="100%">
-</p>
-
-<p align="center">
-  <strong>Single-file Python CLI for OpenRouter AI chat and image-to-image editing with 24-bit pastel ANSI output and inline Kitty previews.</strong>
+  <img src="docs/assets/banner.png" alt="colorful — OpenRouter CLI" width="100%">
 </p>
 
 <p align="center">
@@ -19,7 +15,7 @@
 ## Preview
 
 <p align="center">
-  <img src="docs/assets/preview-cli.svg" alt="colorful CLI model listing output" width="100%">
+  <img src="docs/assets/preview-cli.png" alt="colorful CLI model listing output" width="100%">
 </p>
 
 ## What it does
@@ -105,5 +101,5 @@ colorful --diagnose
 ## Palette
 
 <p align="center">
-  <img src="docs/assets/palette.svg" alt="colorful 24-bit pastel ANSI palette" width="100%">
+  <img src="docs/assets/palette.png" alt="colorful 24-bit pastel ANSI palette" width="100%">
 </p>
