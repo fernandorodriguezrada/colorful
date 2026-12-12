@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="colorful CLI">
+  <rect width="1200" height="300" rx="20" fill="#14141C"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="19.5" fill="none" stroke="#617285" stroke-width="1.5"/>
+  <!-- Window dots -->
+  <circle cx="38" cy="30" r="6" fill="#FFB7D3"/>
+  <circle cx="58" cy="30" r="6" fill="#DFB8FF"/>
+  <circle cx="78" cy="30" r="6" fill="#A3F1CB"/>
+  <text x="104" y="34" fill="#617285" font-family="ui-monospace, JetBrains Mono, monospace" font-size="12">~/bin/colorful — openrouter cli</text>
+  <line x1="20" y1="50" x2="1180" y2="50" stroke="#282B3A" stroke-width="1"/>
+  <!-- Spectrum icon -->
+  <g transform="translate(64, 86)">
+    <rect x="0" y="10" width="12" height="64" rx="6" fill="#FFB7D3"/>
+    <rect x="18" y="0" width="12" height="84" rx="6" fill="#DFB8FF"/>
+    <rect x="36" y="14" width="12" height="56" rx="6" fill="#B1D3FE"/>
+    <rect x="54" y="6" width="12" height="72" rx="6" fill="#A3F1CB"/>
+    <rect x="72" y="22" width="12" height="40" rx="6" fill="#617285"/>
+  </g>
+  <text x="176" y="132" font-family="ui-monospace, JetBrains Mono, Fira Code, monospace" font-size="48" font-weight="800" letter-spacing="-1"><tspan fill="#FFB7D3">c</tspan><tspan fill="#DFB8FF">o</tspan><tspan fill="#B1D3FE">l</tspan><tspan fill="#A3F1CB">o</tspan><tspan fill="#617285">r</tspan><tspan fill="#FFB7D3">f</tspan><tspan fill="#DFB8FF">u</tspan><tspan fill="#B1D3FE">l</tspan></text>
+  <text x="178" y="168" fill="#CAD2D8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17.5">24-bit pastel CLI for OpenRouter AI chat and image editing</text>
+  
+  <g transform="translate(178, 204)">
+    <rect width="114" height="28" rx="14" fill="#1C1D29" stroke="#617285" stroke-width="1"/>
+    <text x="57.0" y="18" text-anchor="middle" fill="#B1D3FE" font-family="ui-monospace, JetBrains Mono, monospace" font-size="12" font-weight="600">Python 3.9+</text>
+  </g>
+  <g transform="translate(302, 204)">
+    <rect width="138" height="28" rx="14" fill="#1C1D29" stroke="#617285" stroke-width="1"/>
+    <text x="69.0" y="18" text-anchor="middle" fill="#B1D3FE" font-family="ui-monospace, JetBrains Mono, monospace" font-size="12" font-weight="600">OpenRouter API</text>
+  </g>
+  <g transform="translate(450, 204)">
+    <rect width="130" height="28" rx="14" fill="#1C1D29" stroke="#617285" stroke-width="1"/>
+    <text x="65.0" y="18" text-anchor="middle" fill="#B1D3FE" font-family="ui-monospace, JetBrains Mono, monospace" font-size="12" font-weight="600">Rich Markdown</text>
+  </g>
+  <g transform="translate(590, 204)">
+    <rect width="106" height="28" rx="14" fill="#1C1D29" stroke="#617285" stroke-width="1"/>
+    <text x="53.0" y="18" text-anchor="middle" fill="#B1D3FE" font-family="ui-monospace, JetBrains Mono, monospace" font-size="12" font-weight="600">Kitty icat</text>
+  </g>
+  <!-- Right mini prompt card -->
+  <g transform="translate(888, 78)">
+    <rect width="252" height="170" rx="12" fill="#1A1B26" stroke="#363B52" stroke-width="1.2"/>
+    <text x="18" y="34" fill="#617285" font-family="ui-monospace, monospace" font-size="12">$ colorful -i photo.jpg \</text>
+    <text x="28" y="54" fill="#A3F1CB" font-family="ui-monospace, monospace" font-size="12">-p "watercolor study"</text>
+    <text x="18" y="84" fill="#DFB8FF" font-family="ui-monospace, monospace" font-size="12">model: seedream-4.5</text>
+    <text x="18" y="104" fill="#B1D3FE" font-family="ui-monospace, monospace" font-size="12">saved: colorful-1142.png</text>
+    <text x="18" y="124" fill="#FFB7D3" font-family="ui-monospace, monospace" font-size="12">cost:  $0.04</text>
+    <text x="18" y="150" fill="#617285" font-family="ui-monospace, monospace" font-size="11">/web · /chats · /trim · /tokens</text>
+  </g>
+</svg>

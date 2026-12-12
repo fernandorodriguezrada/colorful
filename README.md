@@ -1,73 +1,109 @@
-<img src="https://img.shields.io/badge/python-3.9%2B-177211254?style=flat" alt="python">
-
 <p align="center">
-  <img src="colorful.png" width="120" alt="colorful icon">
+  <img src="docs/assets/banner.svg" alt="colorful — OpenRouter CLI" width="100%">
 </p>
 
-# colorful
+<p align="center">
+  <strong>Single-file Python CLI for OpenRouter AI chat and image-to-image editing with 24-bit pastel ANSI output and inline Kitty previews.</strong>
+</p>
 
-a pastel-colored CLI for image generation & AI chat via OpenRouter, all in one file.
+<p align="center">
+  <a href="#preview">Preview</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#built-in-models">Models</a> ·
+  <a href="#palette">Palette</a>
+</p>
 
-## install
+---
+
+## Preview
+
+<p align="center">
+  <img src="docs/assets/preview-cli.svg" alt="colorful CLI model listing output" width="100%">
+</p>
+
+## What it does
+
+- **Interactive chat REPL (`colorful`):** renders Markdown responses with `rich`, tracks per-turn token usage (`↑prompt ↓completion`), supports readline editing, and auto-saves conversations as JSON under `~/.local/share/colorful/chats/`.
+- **Image-to-image editing (`colorful -i <file> -p "<prompt>"`):** sends the source image as a base64 reference to OpenRouter `/api/v1/images`, prints generation cost, writes the output PNG, and displays it inline via `kitty +kitten icat` (falls back gracefully when Kitty is unavailable or `--no-display` is passed).
+- **Live web search & context control:** toggle OpenRouter `openrouter:web_search` mid-chat with `/web`, trim long histories with `/trim`, inspect token estimates with `/tokens`, or switch models on the fly with `/model <slug>`.
+
+## Installation
+
+Requires **Python 3.9+** and an [OpenRouter API key](https://openrouter.ai/keys). Optional: [Kitty](https://sw.kovidgoyal.net/kitty/) for inline image previews.
 
 ```bash
 git clone https://github.com/fernandorodriguezrada/colorful.git
 cd colorful
-python install.py
+python3 install.py
 ```
 
-The installer creates a venv, installs dependencies, sets up `.env`, and adds the `colorful` command to your shell.
+`install.py` creates a local `venv/`, installs dependencies (`requests`, `Pillow`, `python-dotenv`, `rich`), prompts for your API key to populate `.env`, and registers the `colorful` command in your shell (`~/.bashrc` / `~/.zshrc` on Linux/macOS, or `~/.local/bin/colorful.bat` on Windows).
 
-> **Windows**: works! Only the kitty image preview is skipped (falls back to saving the file).
+## Usage
 
-## usage
-
-### chat (default)
+### Chat & single-shot prompts
 
 ```bash
-colorful                               # start interactive chat
-colorful -p "what is the meaning of life?"  # single prompt → chat
+colorful                                   # start interactive chat
+colorful -p "explain Raft consensus"       # one-shot prompt
+colorful -m deepseek/deepseek-v4-flash     # override text model
 ```
 
-Inside a chat session:
-- `/chats` — list saved conversations
-- `/load N` — resume a chat by number
-- `/new` — start fresh
-- `/model <slug>` — switch model
-- `/exit` — leave
-
-### image generation
+### Image editing
 
 ```bash
-colorful -i photo.jpg -p "make it a painting"
-colorful -i photo.jpg -p "turn it into anime" -o result.png
-colorful -i photo.jpg -p "add a rainbow" --no-display
+colorful -i photo.jpg -p "watercolor study"
+colorful -i photo.jpg -p "noir lighting" -m openai/gpt-image-1-mini -o out.png
+colorful -i photo.jpg -p "remove background" --no-display
 ```
 
-### models
+### Configuration & diagnostics
 
 ```bash
-colorful --list-models           # all models (image + text)
-colorful --list-text-models      # text models only
-colorful --set-default-model <slug>
-colorful --set-default-text-model <slug>
+colorful --list-models
+colorful --list-text-models
+colorful --set-default-model bytedance-seed/seedream-4.5
+colorful --set-default-text-model google/gemma-4-31b-it:free
+colorful --set-output-dir ~/Pictures/colorful
+colorful --diagnose
 ```
 
-### customize
+### Interactive chat commands
 
-| env var | default |
-|---|---|
-| `OPENROUTER_API_KEY` | *(required)* |
-| `COLORFUL_MODEL` | first image model |
-| `COLORFUL_TEXT_MODEL` | first text model |
-| `COLORFUL_OUTPUT_DIR` | same folder as input image |
+| Command | Action |
+| :--- | :--- |
+| `/chats` | List the 10 most recent saved conversations and load one by number |
+| `/new` | Start a fresh conversation |
+| `/model [slug]` | Show or switch the active text model mid-chat |
+| `/web [query]` | Toggle OpenRouter web search or run a one-off web query |
+| `/trim` | Keep only the last 5 exchanges (10 messages) |
+| `/tokens` | Show estimated token usage for the current session |
+| `/exit`, `/quit` | Leave the REPL |
 
-## chat history
+## Built-in models
 
-Saved as JSON in `~/.local/share/colorful/chats/`. Resume any past conversation with `/chats`.
+| Type | Model slug | Name | Indicative cost |
+| :--- | :--- | :--- | :--- |
+| Image | `bytedance-seed/seedream-4.5` | Seedream 4.5 | `$0.04/img` |
+| Image | `openai/gpt-image-1-mini` | GPT Image 1 Mini | `~$0.013/img` |
+| Image | `google/gemini-3.1-flash-lite-image` | Nano Banana 2 Lite | `~$0.001–0.034/img` |
+| Image | `black-forest-labs/flux.2-klein-4b` | FLUX.2 Klein 4B | `~$0.014/img` |
+| Text | `google/gemma-4-26b-a4b-it:free` | Gemma 4 26B | `free` |
+| Text | `google/gemma-4-31b-it:free` | Gemma 4 31B | `free` |
+| Text | `deepseek/deepseek-v4-flash` | DeepSeek V4 Flash | `paid` |
 
-## requirements
+## Environment variables (`.env`)
 
-- Python 3.9+
-- [OpenRouter API key](https://openrouter.ai/keys)
-- *(optional)* [kitty terminal](https://sw.kovidgoyal.net/kitty/) for inline image preview
+| Variable | Description |
+| :--- | :--- |
+| `OPENROUTER_API_KEY` | Required API key for OpenRouter |
+| `COLORFUL_DEFAULT_MODEL` | Default image model slug |
+| `COLORFUL_DEFAULT_TEXT_MODEL` | Default text/chat model slug |
+| `COLORFUL_OUTPUT_DIR` | Default output folder for generated PNGs |
+
+## Palette
+
+<p align="center">
+  <img src="docs/assets/palette.svg" alt="colorful 24-bit pastel ANSI palette" width="100%">
+</p>
